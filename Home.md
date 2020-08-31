@@ -9,7 +9,7 @@ Ensure that you have the RISC-V toolchain installed. If you do not have `riscv64
 ### RISC-V Toolchain
 #### Install Prerequisites
 ```
-sudo apt install gawk texinfo zlib1g-dev bison
+sudo apt install gawk texinfo zlib1g-dev flex bison
 ```
 
 #### Build Toolchain

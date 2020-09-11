@@ -35,22 +35,7 @@ export PATH="/opt/riscv/bin:$PATH"
 cd node
 git submodule update --init --recursive
 
-./build_riscv64.sh
-make -j8
+make binary DESTCPU=riscv64 CC=riscv64-unknown-linux-gnu-gcc CXX=riscv64-unknown-linux-gnu-g++ CC_host=gcc CXX_host=g++ CONFIG_FLAGS="--openssl-no-asm --build-v8-with-gn --cross-compiling" -j`nproc`
 ```
 
-## Building the Release Package
-
-```
-git submodule update --init --recursive
-./configure --cross-compiling --dest-cpu=riscv64  --verbose  --openssl-no-asm --build-v8-with-gn --prefix=/
-VERSION=v$(python tools/getnodeversion.py)
-mkdir -p node-$VERSION-linux-riscv64
-make install DESTDIR=node-$VERSION-linux-riscv64 -j`nproc`
-cp README.md LICENSE CHANGELOG.md node-$VERSION-linux-riscv64
-tar -cf node-$VERSION-linux-riscv64.tar node-$VERSION-linux-riscv64
-rm -f -r node-$VERSION-linux-riscv64
-gzip -c -f -9 node-$VERSION-linux-riscv64.tar > node-$VERSION-linux-riscv64.tar.gz
-xz -c -f -9e node-$VERSION-linux-riscv64.tar > node-$VERSION-linux-riscv64.tar.xz
-rm -f node-$VERSION-linux-riscv64.tar
-```
+The above command both builds _node_ and the related binaries in the _out/Release_ directory and builds the release tarballs (_node-v14.8.0-linux-riscv64.tar.gz_ and _node-v14.8.0-linux-riscv64.tar.xz_).

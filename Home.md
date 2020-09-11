@@ -35,7 +35,14 @@ export PATH="/opt/riscv/bin:$PATH"
 cd node
 git submodule update --init --recursive
 
-make binary DESTCPU=riscv64 CC=riscv64-unknown-linux-gnu-gcc CXX=riscv64-unknown-linux-gnu-g++ CC_host=gcc CXX_host=g++ CONFIG_FLAGS="--openssl-no-asm --build-v8-with-gn --cross-compiling" -j`nproc`
+make binary \
+    DESTCPU=riscv64 \
+    CC=riscv64-unknown-linux-gnu-gcc \
+    CXX=riscv64-unknown-linux-gnu-g++ \
+    CC_host=gcc \
+    CXX_host=g++ \
+    CONFIG_FLAGS="--openssl-no-asm --build-v8-with-gn --cross-compiling" \
+    -j$(nproc)
 ```
 
-The above command both builds _node_ and the related binaries in the _out/Release_ directory and builds the release tarballs (_node-v14.8.0-linux-riscv64.tar.gz_ and _node-v14.8.0-linux-riscv64.tar.xz_).
+The above command both builds _node_ and the related binaries in the _out/Release_ directory and builds the release tarballs (e.g. _node-v14.8.0-linux-riscv64.tar.gz_ and _node-v14.8.0-linux-riscv64.tar.xz_).

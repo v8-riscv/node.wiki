@@ -35,6 +35,7 @@ export PATH="/opt/riscv/bin:$PATH"
 #### clone code
 ```
 git clone git@github.com:v8-riscv/node.git
+cd node
 git checkout riscv64-dev
 ```
 riscv64-dev is our developing branch, it's node version is v16.0.x.

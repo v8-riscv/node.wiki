@@ -32,18 +32,24 @@ export PATH="/opt/riscv/bin:$PATH"
 
 ## Building Node.js
 
-```bash
-cd node
-git submodule update --init --recursive
+#### clone code
+```
+git clone git@github.com:v8-riscv/node.git
+git checkout riscv64-dev
+```
+riscv64-dev is our developing branch, it's node version is v16.0.x.
 
-make binary \
-    DESTCPU=riscv64 \
-    CC=riscv64-unknown-linux-gnu-gcc \
-    CXX=riscv64-unknown-linux-gnu-g++ \
-    CC_host=gcc \
-    CXX_host=g++ \
-    CONFIG_FLAGS="--openssl-no-asm --build-v8-with-gn --cross-compiling" \
-    -j$(nproc)
+#### build
+```
+export CC=riscv64-unknown-linux-gnu-gcc
+export CXX=riscv64-unknown-linux-gnu-g++
+export CC_host=gcc
+export CXX_host=g++
+
+
+./configure --cross-compiling --dest-cpu=riscv64  --verbose --openssl-no-asm
+
+make -j$proc
 ```
 
 The above command both builds _node_ and the related binaries in the _out/Release_ directory and builds the release tarballs (e.g. _node-v14.8.0-linux-riscv64.tar.gz_ and _node-v14.8.0-linux-riscv64.tar.xz_).

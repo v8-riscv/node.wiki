@@ -4,15 +4,16 @@ To build Node.js for RISC-V, start off by cloning this repository, then follow t
 
 ## Prerequisites
 
-Ensure that you have the RISC-V toolchain installed. If you do not have `riscv64-unknown-linux-gnu-gcc` available in your path, install it following the directions [here]().
+Ensure that you have the RISC-V toolchain installed. If you do not have `riscv64-unknown-linux-gnu-gcc` available in your path, install it following the directions [here](https://github.com/v8-riscv/node/wiki/Home/_edit#risc-v-toolchain).  
+If you have `riscv64-unknown-linux-gnu-*`, you can directly see  [here](https://github.com/v8-riscv/node/wiki/Home/_edit#building-nodejs).
 
-### RISC-V Toolchain
-#### Install Prerequisites
+## RISC-V Toolchain
+###### Install Prerequisites
 ```
 sudo apt install gawk texinfo zlib1g-dev flex bison
 ```
 
-#### Build Toolchain
+###### Build risc64-gnu Toolchain
 ```
 git clone https://github.com/riscv/riscv-gnu-toolchain
 cd riscv-gnu-toolchain

@@ -4,8 +4,8 @@ To build Node.js for RISC-V, start off by cloning this repository, then follow t
 
 ## Prerequisites
 
-Before cross build, ensure that you have the RISC-V toolchain installed. If you do not have `riscv64-unknown-linux-gnu-gcc` available in your path, install it following the directions [here](https://github.com/v8-riscv/node/wiki/Home/_edit#risc-v-toolchain).  
-If you have `riscv64-unknown-linux-gnu-*`, you can directly see  [here](https://github.com/v8-riscv/node/wiki/Home/_edit#building-nodejs).
+Before cross build, ensure that you have the RISC-V toolchain installed. If you do not have `riscv64-unknown-linux-gnu-gcc` available in your path, install it following the directions [here](https://github.com/v8-riscv/node/wiki/Home/#risc-v-toolchain).  
+If you have `riscv64-unknown-linux-gnu-*`, you can directly see  [here](https://github.com/v8-riscv/node/wiki/Home/#building-nodejs).
 
 ## RISC-V Toolchain
 ###### Install Prerequisites

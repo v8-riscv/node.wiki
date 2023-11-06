@@ -60,7 +60,7 @@ make
 
 ## Run test
 
-####Cross
+#### Cross
 
 如果是交叉编译，需要讲 node相关文件拷贝到 riscv64机器上运行
 ```jsx
@@ -81,7 +81,7 @@ tar xzvf riscv64.tar.gz
 ./tools/test.py
 ```
 
-####Native
+#### Native
 ```
 ./tools/test.py
 ```
